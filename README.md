@@ -57,12 +57,25 @@ Use the same target for installation and removal. A name conflict stops installa
 
 ### Optional third-party skills
 
-[The manifest](external/sources.json) pins selected skills from [pstack](https://github.com/backnotprop/pstack) and [Matt Pocock](https://github.com/mattpocock/skills). Review their instructions and licenses before opting in. Third-party code stays in an ignored local checkout. Some skills expect additional tools or project configuration.
+The [external catalog](external/README.md) includes 53 optional skills. The default install stays at 14 research skills. The [manifest](external/sources.json) pins each source to a full commit. External code stays in ignored local checkouts.
+
+| Collection | Count | Good starting points |
+| --- | ---: | --- |
+| [pstack](https://github.com/backnotprop/pstack) · `@pstack` | 16 | `how`, `why`, `benchmark-checklist`, `technical-writing` |
+| [Matt Pocock](https://github.com/mattpocock/skills) · `@matt` | 27 | `teach`, `research`, `grill-me`, `diagnosing-bugs` |
+| [Theo’s tstack](https://github.com/t3dotgg/tstack) · `@tstack` | 10 | `file-pr`, `babysit-pr`, `council` |
+
+Preview a selection with `list`. You can mix names and groups. For example, try these research and writing companions.
 
 ```sh
-python3 scripts/skills.py install in-your-own-words tdd grill-me
-python3 scripts/skills.py remove in-your-own-words tdd grill-me
+python3 scripts/skills.py list teach research technical-writing benchmark-checklist
+python3 scripts/skills.py install teach research technical-writing benchmark-checklist
+python3 scripts/skills.py list @tstack
 ```
+
+Review [requirements and side effects](external/README.md) before installing a group. In particular, tstack includes skills that can push, merge or close work. To install or remove a full collection, use its group name, e.g. `python3 scripts/skills.py install @pstack` and `python3 scripts/skills.py remove @pstack`.
+
+Named installs include declared companions automatically. Removing a name leaves shared companions in place. Use `list grill-me` to see both `grill-me` and `grilling`, then `remove grill-me grilling` to remove both if unused.
 
 For a version change, remove the old links **before** changing a revision, review the upstream diff, then install the named skills again. Keep the full commit ID in the manifest for reproducibility.
 

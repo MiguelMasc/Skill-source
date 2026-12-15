@@ -112,3 +112,28 @@ class CollectionTests(unittest.TestCase):
             with self.assertRaises(OSError):
                 self.apply("install", "unpack", "derive")
         self.assertFalse(list(self.dest.iterdir()))
+
+    def test_source_groups_are_disjoint_and_complete(self):
+        groups = ["@local", "@pstack", "@matt", "@tstack"]
+        self.assertEqual(set(skills.select(self.items, groups)), set(self.items))
+        for group in groups:
+            direct = skills.select(self.items, [group])
+            expanded = skills.select(self.items, [group], dependencies=True)
+            self.assertTrue(direct)
+            self.assertEqual(set(direct), set(expanded))
+        with self.assertRaises(ValueError):
+            self.apply("install", "@unknown")
+
+    def test_named_companions_and_explicit_removal(self):
+        chosen = skills.select(self.items, ["grill-me", "full-stop"], dependencies=True)
+        self.assertEqual(set(chosen), {"grill-me", "grilling", "full-stop",
+                                       "babysit-pr", "leaving-pr-comments"})
+        self.assertEqual(set(skills.select(self.items, ["grill-me"])), {"grill-me"})
+
+    def test_bad_dependencies_fail_before_fetch(self):
+        for other in ["missing", "example"]:
+            item = ("test", {"requires": {"example": [other]}}, "skills/example")
+            with patch.object(skills, "catalog", return_value={"example": item}), \
+                    patch.object(skills, "fetch", side_effect=AssertionError):
+                with self.assertRaises(ValueError):
+                    self.apply("install", "@test")

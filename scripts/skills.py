@@ -57,24 +57,56 @@ def fetch(source):
     return base
 
 
-def manage(action, names, target):
-    items = catalog()
-    if action == "list":
-        for name, item in sorted(items.items()):
-            print(name, item[0] if isinstance(item, tuple) else "local")
-        return
-    plan = []
-    defaults = sorted(k for k, v in items.items() if isinstance(v, Path))
-    for name in dict.fromkeys(names or defaults):
+def select(items, names, *, dependencies=False):
+    """Expand @source groups and selected companion skills in stable order."""
+    groups = {"@local": []}
+    for name, item in items.items():
+        group = "@local" if isinstance(item, Path) else "@" + item[0]
+        groups.setdefault(group, []).append(name)
+
+    selected = {}
+    visiting = set()
+
+    def add(name):
+        if name in visiting:
+            raise ValueError(f"Circular skill dependency at {name}")
+        if name in selected:
+            return
         if name not in items:
             raise ValueError(f"Unknown skill {name}")
         item = items[name]
+        if dependencies and isinstance(item, tuple):
+            visiting.add(name)
+            for companion in item[1].get("requires", {}).get(name, []):
+                add(companion)
+            visiting.remove(name)
+        selected[name] = item
+
+    for token in names:
+        for name in sorted(groups.get(token, [token])):
+            add(name)
+    return selected
+
+
+def manage(action, names, target):
+    items = catalog()
+    if action == "list":
+        selection = select(items, names, dependencies=True) if names else items
+        for name, item in sorted(selection.items()):
+            print(name, item[0] if isinstance(item, tuple) else "local")
+        return
+    plan = []
+    fetched = {}
+    selected = select(items, names or ["@local"], dependencies=action == "install")
+    for name, item in selected.items():
         dest = target / name
         if isinstance(item, tuple):
             _, source, rel = item
             src = ROOT / ".external" / source["revision"] / rel
             if action == "install":
-                base = fetch(source)
+                if source["revision"] not in fetched:
+                    fetched[source["revision"]] = fetch(source)
+                base = fetched[source["revision"]]
                 if not src.resolve().is_relative_to(base) or any(p.is_symlink() for p in src.rglob("*")):
                     raise ValueError(f"Unsafe path in {name}")
         else:
@@ -113,7 +145,7 @@ def manage(action, names, target):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("action", choices=["list", "install", "remove"])
-    parser.add_argument("names", nargs="*", help="Defaults to all local skills")
+    parser.add_argument("names", nargs="*", help="Skill names or @source groups. Install/remove default to @local.")
     parser.add_argument("--target", type=Path, default=Path.home() / ".agents/skills")
     args = parser.parse_args()
     try:
