@@ -114,7 +114,7 @@ class CollectionTests(unittest.TestCase):
         self.assertFalse(list(self.dest.iterdir()))
 
     def test_source_groups_are_disjoint_and_complete(self):
-        groups = ["@local", "@pstack", "@matt", "@tstack"]
+        groups = ["@local", "@pstack", "@matt"]
         self.assertEqual(set(skills.select(self.items, groups)), set(self.items))
         for group in groups:
             direct = skills.select(self.items, [group])
@@ -125,9 +125,9 @@ class CollectionTests(unittest.TestCase):
             self.apply("install", "@unknown")
 
     def test_named_companions_and_explicit_removal(self):
-        chosen = skills.select(self.items, ["grill-me", "full-stop"], dependencies=True)
-        self.assertEqual(set(chosen), {"grill-me", "grilling", "full-stop",
-                                       "babysit-pr", "leaving-pr-comments"})
+        chosen = skills.select(self.items, ["grill-me", "implement"], dependencies=True)
+        self.assertEqual(set(chosen), {"grill-me", "grilling", "implement",
+                                       "tdd", "codebase-design", "code-review"})
         self.assertEqual(set(skills.select(self.items, ["grill-me"])), {"grill-me"})
 
     def test_bad_dependencies_fail_before_fetch(self):
