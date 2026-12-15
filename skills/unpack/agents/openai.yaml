@@ -1,0 +1,4 @@
+interface:
+  display_name: "Unpack a Passage"
+  short_description: "Resolve a dense passage in its original context"
+  default_prompt: "Use $unpack to explain this passage clause by clause."

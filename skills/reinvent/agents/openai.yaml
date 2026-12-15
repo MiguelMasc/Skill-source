@@ -1,0 +1,4 @@
+interface:
+  display_name: "Reinvent the Method"
+  short_description: "Discover a paper’s idea through guided hints"
+  default_prompt: "Use $reinvent to help me rediscover the central idea one hint at a time."

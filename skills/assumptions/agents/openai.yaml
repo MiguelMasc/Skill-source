@@ -1,0 +1,4 @@
+interface:
+  display_name: "Find Assumptions"
+  short_description: "Identify what a research conclusion depends on"
+  default_prompt: "Use $assumptions to find the assumptions behind this conclusion."

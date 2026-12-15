@@ -1,0 +1,4 @@
+interface:
+  display_name: "Compare Papers"
+  short_description: "Check whether two research results are comparable"
+  default_prompt: "Use $compare-papers to assess whether these two results disagree."

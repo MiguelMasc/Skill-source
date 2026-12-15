@@ -1,0 +1,4 @@
+interface:
+  display_name: "Why This Choice"
+  short_description: "Separate design rationale from evidence"
+  default_prompt: "Use $why-this to explain the purpose and trade-offs of this design choice."

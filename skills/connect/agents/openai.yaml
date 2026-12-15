@@ -1,0 +1,4 @@
+interface:
+  display_name: "Connect Papers"
+  short_description: "Translate one paper’s idea into another’s language"
+  default_prompt: "Use $connect to connect these papers through a shared mechanism."

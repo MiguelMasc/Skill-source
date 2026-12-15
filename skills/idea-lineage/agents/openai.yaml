@@ -1,0 +1,4 @@
+interface:
+  display_name: "Idea Lineage"
+  short_description: "Trace how a research idea changed over time"
+  default_prompt: "Use $idea-lineage to trace this idea across the supplied literature."

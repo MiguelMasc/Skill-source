@@ -1,0 +1,4 @@
+interface:
+  display_name: "Break It"
+  short_description: "Find a claim’s boundary or counterexample"
+  default_prompt: "Use $break-it to test the limits of this research claim."

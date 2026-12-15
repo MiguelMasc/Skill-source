@@ -1,0 +1,4 @@
+interface:
+  display_name: "Paper Example"
+  short_description: "Run a paper’s method on a tiny input"
+  default_prompt: "Use $paper-example to run the paper’s method by hand on a tiny input."

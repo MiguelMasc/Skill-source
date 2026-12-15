@@ -1,0 +1,4 @@
+interface:
+  display_name: "Read a Paper"
+  short_description: "Choose a reading path for a research paper"
+  default_prompt: "Use $read-paper to guide me through this paper and its key evidence."

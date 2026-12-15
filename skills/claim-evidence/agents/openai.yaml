@@ -1,0 +1,4 @@
+interface:
+  display_name: "Claim and Evidence"
+  short_description: "Trace claims to the evidence they actually have"
+  default_prompt: "Use $claim-evidence to trace the main claims in this paper to their evidence."

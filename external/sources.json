@@ -1,0 +1,12 @@
+{
+  "pstack": {
+    "repo": "backnotprop/pstack",
+    "revision": "dc4938dcef15a2b1417cc5457a2e3a5b1bdade37",
+    "skills": ["skills/in-your-own-words"]
+  },
+  "matt": {
+    "repo": "mattpocock/skills",
+    "revision": "665a2d04a818b88e57e5f535f958794134857c25",
+    "skills": ["skills/engineering/tdd", "skills/productivity/grill-me"]
+  }
+}

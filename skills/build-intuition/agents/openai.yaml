@@ -1,0 +1,4 @@
+interface:
+  display_name: "Build Intuition"
+  short_description: "Learn a mechanism by predicting what changes"
+  default_prompt: "Use $build-intuition to help me predict how this mechanism behaves."

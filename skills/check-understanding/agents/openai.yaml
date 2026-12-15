@@ -1,0 +1,4 @@
+interface:
+  display_name: "Check Understanding"
+  short_description: "Probe comprehension with one question at a time"
+  default_prompt: "Use $check-understanding to quiz me on the supplied paper one question at a time."

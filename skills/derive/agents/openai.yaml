@@ -1,0 +1,4 @@
+interface:
+  display_name: "Derive a Missing Step"
+  short_description: "Reconstruct the math between two equations"
+  default_prompt: "Use $derive to reconstruct the omitted steps between these equations."
