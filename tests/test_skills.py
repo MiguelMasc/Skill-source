@@ -45,6 +45,19 @@ class CollectionTests(unittest.TestCase):
                 self.assertIn("$" + name, json.loads(values["default_prompt"]))
                 self.assertTrue(25 <= len(json.loads(values["short_description"])) <= 64)
 
+    def test_motion_skills_install_independently(self):
+        for name in ("motion-3blue1brown", "motion-oai-docs", "motion-t3-code"):
+            with self.subTest(name=name):
+                self.apply("install", name)
+                self.assertEqual(list(self.dest.iterdir()), [self.dest / name])
+                refs = self.dest / name / "references"
+                tokens = json.loads((refs / "tokens.json").read_text())
+                for field in ("canvas", "colors", "typography", "motion"):
+                    self.assertTrue(tokens[field])
+                if "source" in tokens:
+                    self.assertTrue((refs / tokens["source"]["file"]).is_file())
+                self.apply("remove", name)
+
     def test_default_is_local_only_and_repeatable(self):
         with patch.object(skills, "fetch", side_effect=AssertionError):
             self.apply("install")

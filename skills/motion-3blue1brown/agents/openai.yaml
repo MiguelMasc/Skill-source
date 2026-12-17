@@ -1,0 +1,5 @@
+interface:
+  display_name: "3Blue1Brown · Visual proof"
+  short_description: "Turn a moving diagram into a visual proof"
+  brand_color: "#FFFF00"
+  default_prompt: "Use $motion-3blue1brown to show why a rolling gear eventually retraces its drawing, carrying one marked tooth into the explanation."

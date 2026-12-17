@@ -1,0 +1,4 @@
+interface:
+  display_name: "OpenAI Docs · Motion"
+  short_description: "Direct visuals in the OpenAI Developers docs style"
+  default_prompt: "Use $motion-oai-docs to animate a three-step technical explanation in the style of the OpenAI Developers documentation."

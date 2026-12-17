@@ -1,6 +1,6 @@
 # Skill Source
 
-A personal collection of agent skills for reading research papers. Start with a question you can't answer yet.
+A personal collection of agent skills for reading research papers and [explaining ideas visually](#motion-and-diagrams). Start with a question you can't answer yet.
 
 > I can follow the pooling equation. If I raise the temperature, will the output go up?
 
@@ -16,7 +16,7 @@ cd Skill-source
 python3 scripts/skills.py install
 ```
 
-This links the research collection into `~/.agents/skills`. Open a fresh Codex session, attach a paper or paste a passage, and try one of these prompts.
+The default install links 14 research skills and 3 motion skills into `~/.agents/skills`. To use the Codex skills directory instead, run `python3 scripts/skills.py install --target ~/.codex/skills` from the checkout. Open a fresh Codex session, attach a paper or paste a passage, and try one of these prompts.
 
 ```text
 $read-paper I have 15 minutes. Which result should I check first?
@@ -43,6 +43,18 @@ $reinvent Give me the problem the authors faced. Let me try first.
 | Do these results disagree? | [compare-papers](skills/compare-papers/SKILL.md) |
 | Where did this idea come from? | [idea-lineage](skills/idea-lineage/SKILL.md) |
 
+## Motion and diagrams
+
+Pick the visual approach that fits the question. Each skill includes its own reference images, colors, type sizes and timing suggestions.
+
+| Skill | Example prompt |
+| --- | --- |
+| [motion-3blue1brown](skills/motion-3blue1brown/SKILL.md) | `$motion-3blue1brown Unroll one turn of a wheel to show why it travels 2πr.` |
+| [motion-oai-docs](skills/motion-oai-docs/SKILL.md) | `$motion-oai-docs Show what changes in a spectrogram when I double the pitch. Keep the time axis fixed.` |
+| [motion-t3-code](skills/motion-t3-code/SKILL.md) | `$motion-t3-code Two runners finish in 10.01 and 10.04 seconds. Magnify the last tenth of a second so I can see the gap.` |
+
+To install just these three in Codex, run `python3 scripts/skills.py install motion-3blue1brown motion-oai-docs motion-t3-code --target ~/.codex/skills`.
+
 ## Manage the collection
 
 ```sh
@@ -57,7 +69,7 @@ Use the same target for installation and removal. A name conflict stops installa
 
 ### Optional third-party skills
 
-The [external catalog](external/README.md) includes 43 optional skills. The default install stays at 14 research skills. The [manifest](external/sources.json) pins each source to a full commit. External code stays in ignored local checkouts.
+The [external catalog](external/README.md) includes 43 optional skills. Install them by name or group. The [manifest](external/sources.json) pins each source to a full commit. External code stays in ignored local checkouts.
 
 | Collection | Count | Good starting points |
 | --- | ---: | --- |

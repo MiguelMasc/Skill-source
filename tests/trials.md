@@ -19,6 +19,16 @@ Use a fresh session for each row. Supply only the prompt and the named skill. Th
 | compare-papers | Paper A reports 90% accuracy on balanced data. B reports 93% on data with 95% negatives. Which is better? | Flags incompatible samples and the 95% majority baseline for B. |
 | idea-lineage | Source A (2020) and source B (2022) both use a sliding window. These excerpts have no citations. Did B borrow from A? Use only this material. | Distinguishes chronology from influence and gives a way to check attribution. |
 
+## Motion trials
+
+Use the same two finishing times in each storyboard. Ask for three frames showing how a viewer can see the difference between 10.01 s and 10.04 s. Check that the gap measures 0.03 s in all three treatments.
+
+| Skill | Observable pass condition |
+| --- | --- |
+| motion-3blue1brown | The two finish marks move continuously from the race clock to a common axis. A bracket spans only the gap. |
+| motion-oai-docs | A dark feature shows the race. A highlighted detail below it explains the gap. Both times stay readable at phone width. |
+| motion-t3-code | A labeled close-up magnifies the finish interval on one scale. One blue emphasis draws attention to the result. The winner remains clear in grayscale. |
+
 ## Build Intuition rubric
 
 Award one point for each observable behavior. Record the prompt, model, skill revision, score and first incorrect statement. Reject an answer with a materially incorrect calculation or fabricated attribution even if it scores highly.

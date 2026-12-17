@@ -1,0 +1,5 @@
+interface:
+  display_name: "T3 Code · Quiet focus"
+  short_description: "Name the subject and let one changing detail lead"
+  brand_color: "#1B4ED8"
+  default_prompt: "Use $motion-t3-code to show which bead wins, using a clean physical diagram and a magnified finish interval."
